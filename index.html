@@ -1298,6 +1298,40 @@
       color: var(--earth-brown);
     }
 
+    /* Flashy Check Pricing Button (Replaces pricelist.jpg & calculator) */
+    .check-pricing-cta-wrap {
+      max-width: 520px;
+      margin: 0.4rem auto 0.2rem;
+      text-align: center;
+    }
+
+    .flashy-check-pricing-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 360px;
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e65c37 0%, #3b0f17 100%);
+      color: #f7eedb;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid #f7eedb;
+      box-shadow: 0 10px 26px rgba(230, 92, 55, 0.45), 0 0 0 3px rgba(230, 92, 55, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .flashy-check-pricing-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(230, 92, 55, 0.55), 0 0 0 4px rgba(230, 92, 55, 0.3);
+    }
+
     /* Block B: Pass Cards Carousel */
     .pricing-carousel-viewport {
       display: flex;
@@ -2961,15 +2995,12 @@
         <!-- Orderable Container: Controlled by PRICING_ORDER = [1, 2, 3] in <script> -->
         <div class="pricing-blocks-stack" id="pricingBlocksStack">
 
-          <!-- BLOCK 1: Flash Sale Pricelist Poster (pricelist.jpg) -->
+          <!-- BLOCK 1: Check Pricing CTA (SortMyScene) -->
           <div class="pricing-order-block" id="pricingBlock1">
-            <div class="pricelist-poster-card" onclick="openSingleImageLightbox('pricelist.jpg')" role="button" tabindex="0" aria-label="Expand Flash Sale Pricelist Poster">
-              <img src="pricelist.jpg"
-                   loading="lazy"
-                   onerror="this.src='https://placehold.co/900x1600/18281f/f7eedb?text=pricelist.jpg+(Flash+Sale+Pricelist)'"
-                   alt="Flowfest 2.0 Flash Sale Pricelist (24 Dec – 3 Jan)"
-                   class="pricelist-poster-img">
-              <div class="poster-zoom-caption">Tap poster to zoom &amp; view full date-wise rates</div>
+            <div class="check-pricing-cta-wrap">
+              <a href="https://sortmyscene.com/event/flowfest-2-0-dec-24-2026" target="_blank" rel="noopener noreferrer" class="flashy-check-pricing-btn" onclick="handleApplyClick(this, 'Check Pricing')">
+                Check pricing →
+              </a>
             </div>
           </div>
 
@@ -2983,7 +3014,7 @@
                 <h3 class="pricing-tier-title">Shared Dormitory Pass</h3>
                 <div class="pricing-price-hero">
                   <span class="pricing-price-from">Starting from</span>
-                  <span class="pricing-price-amount">₹3,000</span>
+                  <span class="pricing-price-amount">₹3,199</span>
                   <span class="pricing-price-unit">/ night + 5% GST</span>
                 </div>
                 <p class="pricing-tagline">6, 8 &amp; 10-bed spacious wooden dorms with en-suite washrooms and valley views (Min. 2 nights).</p>
@@ -2991,19 +3022,16 @@
                 <ul class="pricing-inclusions-list">
                   <li>Stay in comfortable wooden dormitories (Check-in 12 PM, Check-out 11 AM)</li>
                   <li>Unrestricted access to all Flowfest sessions, workshops &amp; circles</li>
-                  <li>20% Flash Sale rate valid till 20th Dec (₹3,000–₹4,000/night by date)</li>
+                  <li>20% Flash Sale rate valid till 20th Dec (starting from ₹3,199/night + 5% GST)</li>
                 </ul>
 
                 <div class="pricing-subcards-stack">
                   <div class="pricing-token-callout">
-                    <div class="pricing-token-tag">Step 1: ₹200 Token → Step 2: 50% Advance</div>
-                    <div class="pricing-token-detail">
-                      Pay ₹200 now to register interest &amp; lock availability (100% adjusted). Our hosts will WhatsApp/call you to confirm with the 50% non-refundable advance.
-                    </div>
+                    <div class="pricing-token-tag">BOOK easily on sortmyscene</div>
                   </div>
 
-                  <a href="https://pages.razorpay.com/FLOWFEST2026" target="_blank" rel="noopener noreferrer" class="pass-card-cta-btn" data-stay="Shared Dormitory" onclick="handleApplyClick(this, 'Shared Dormitory')">
-                    Lock Dorm Spot (₹200 Token) →
+                  <a href="https://sortmyscene.com/event/flowfest-2-0-dec-24-2026" target="_blank" rel="noopener noreferrer" class="pass-card-cta-btn" data-stay="Shared Dormitory" onclick="handleApplyClick(this, 'Shared Dormitory')">
+                    Book on &quot;Sortmyscene&quot;
                   </a>
                 </div>
               </article>
@@ -3014,7 +3042,7 @@
                 <h3 class="pricing-tier-title">Private Room Pass (2 Pax)</h3>
                 <div class="pricing-price-hero">
                   <span class="pricing-price-from">Starting from</span>
-                  <span class="pricing-price-amount">₹12,000</span>
+                  <span class="pricing-price-amount">₹12,800</span>
                   <span class="pricing-price-unit">/ room / night + 5% GST</span>
                 </div>
                 <p class="pricing-tagline">Double-occupancy private rooms at the main venue for couples or companions (Min. 2 nights).</p>
@@ -3022,19 +3050,16 @@
                 <ul class="pricing-inclusions-list">
                   <li>Private double-bed room with en-suite bath for 2 guests</li>
                   <li>Unrestricted access to all Flowfest sessions &amp; workshops for both guests</li>
-                  <li>20% Flash Sale rate valid till 20th Dec (₹12,000–₹13,500/night by date)</li>
+                  <li>20% Flash Sale rate valid till 20th Dec (starting from ₹12,800/night + 5% GST)</li>
                 </ul>
 
                 <div class="pricing-subcards-stack">
                   <div class="pricing-token-callout">
-                    <div class="pricing-token-tag">Step 1: ₹200 Token → Step 2: 50% Advance</div>
-                    <div class="pricing-token-detail">
-                      Pay ₹200 now to register interest &amp; lock availability (100% adjusted). Our hosts will WhatsApp/call you to confirm with the 50% non-refundable advance.
-                    </div>
+                    <div class="pricing-token-tag">BOOK easily on sortmyscene</div>
                   </div>
 
-                  <a href="https://pages.razorpay.com/FLOWFEST2026" target="_blank" rel="noopener noreferrer" class="pass-card-cta-btn" data-stay="Private Room (2 Pax)" onclick="handleApplyClick(this, 'Private Room (2 Pax)')">
-                    Lock Private Room (₹200 Token) →
+                  <a href="https://sortmyscene.com/event/flowfest-2-0-dec-24-2026" target="_blank" rel="noopener noreferrer" class="pass-card-cta-btn" data-stay="Private Room (2 Pax)" onclick="handleApplyClick(this, 'Private Room (2 Pax)')">
+                    Book on &quot;Sortmyscene&quot;
                   </a>
                 </div>
               </article>
@@ -3099,40 +3124,9 @@
             </div>
           </div>
 
-          <!-- BLOCK 3: Interactive Nights & Estimate Checker -->
-          <div class="pricing-order-block" id="pricingBlock3">
-            <div class="night-estimator-card">
-              <div class="estimator-header">
-                <h3 class="estimator-title">Quick Nights &amp; Pass Estimator</h3>
-                <p class="estimator-sub">Select your stay type and tap the nights you want to attend (Min. 2 nights).</p>
-              </div>
-
-              <div class="estimator-stay-switch" role="tablist" aria-label="Select Stay Type">
-                <button type="button" class="stay-switch-btn active" id="estBtnDorm" onclick="setEstimatorStay('dorm')">Shared Dorm (From ₹3,000)</button>
-                <button type="button" class="stay-switch-btn" id="estBtnPrivate" onclick="setEstimatorStay('private')">Private Room 2 Pax (From ₹12,000)</button>
-              </div>
-
-              <div class="estimator-nights-grid" id="estimatorNightsGrid">
-                <!-- Populated cleanly via JS from poster rates -->
-              </div>
-
-              <div class="estimator-summary-box">
-                <div class="estimator-summary-line" id="estSummaryLine">2 Nights Selected • Subtotal: ₹6,000</div>
-                <div class="estimator-breakdown-line" id="estBreakdownLine">+ 5% GST (₹300) = ₹6,300 Total • 50% Confirmation Advance: ₹3,150</div>
-                <div class="estimator-warning-line" id="estWarningLine" style="display: none;">Minimum 2 nights pass required — select at least 2 nights above.</div>
-                <a href="https://pages.razorpay.com/FLOWFEST2026" target="_blank" rel="noopener noreferrer" class="pass-card-cta-btn" id="estCtaBtn" onclick="handleApplyClick(this, currentEstimatorStay === 'dorm' ? 'Shared Dormitory' : 'Private Room (2 Pax)')">
-                  Lock Selected Dates with ₹200 Token →
-                </a>
-              </div>
-            </div>
-          </div>
-
         </div>
 
-        <!-- Unified Fine Print Matching Pricelist Poster -->
-        <div class="pricing-fineprint-box">
-          <strong>Inclusions:</strong> Stay &amp; all retreat sessions • <strong>Exclusions:</strong> Travel &amp; meals (On-site restaurant available — pre-order meals or collect meal passes) • <strong>Timings:</strong> Check-in 12 PM, Check-out 11 AM (3rd Jan Flow Ceremony closing) • <strong>Booking Terms:</strong> Min. 2 nights passes; Private Room max. 2-occupancy; 5% GST excluded; 20% discounted prices valid till <strong>20th Dec</strong> only; 50% confirmation advance (non-refundable).
-        </div>
+
       </section>
 
       <!-- ======================================================================
@@ -3195,19 +3189,11 @@
               <span class="faq-toggle-icon">›</span>
             </summary>
             <div class="faq-answer-content">
-              Every pass includes your chosen accommodation (Shared Dormitory starting from ₹3,000/night or Private Room for max 2 pax starting from ₹12,000/night; 5% GST excluded) and complete access to all retreat sessions and workshops. Travel to and from the venue and meals are excluded—the venue houses a restaurant where you can pre-order meals or collect meal passes.
+              Every pass includes your chosen accommodation (Shared Dormitory starting from ₹3,199/night or Private Room for max 2 pax starting from ₹12,800/night; 5% GST excluded) and complete access to all retreat sessions and workshops. Travel to and from the venue and meals are excluded—the venue houses a restaurant where you can pre-order meals or collect meal passes.
             </div>
           </details>
 
-          <details class="faq-item-card" name="flowfest-faq">
-            <summary class="faq-question-btn">
-              <span>How do the ₹200 token and 50% confirmation advance work?</span>
-              <span class="faq-toggle-icon">›</span>
-            </summary>
-            <div class="faq-answer-content">
-              Tap any Reserve / Lock Spot button to pay a ₹200 seat-allocation token (100% adjusted toward your pass) and share your preferred dates and stay type. Our hosts will connect with you on WhatsApp or phone with your exact quote, and you confirm your spot with a 50% non-refundable confirmation advance. Flash Sale 20% discounted prices are valid till 20th Dec only.
-            </div>
-          </details>
+
 
         </div>
       </section>
@@ -3319,8 +3305,8 @@
        ======================================================================== -->
   <footer class="sticky-footer-bar">
     <div class="footer-button-pair">
-      <a href="https://pages.razorpay.com/FLOWFEST2026" target="_blank" rel="noopener noreferrer" class="btn-apply-primary" onclick="handleApplyClick(this, 'Sticky Footer')">
-        <span>Reserve Invite →<br><small style="font-size: 0.82em; font-weight: 600; opacity: 0.92;">₹200 Seat-Allocation Token</small></span>
+      <a href="https://sortmyscene.com/event/flowfest-2-0-dec-24-2026" target="_blank" rel="noopener noreferrer" class="btn-apply-primary" onclick="handleApplyClick(this, 'Sticky Footer')">
+        <span>Book on &quot;Sortmyscene&quot;</span>
       </a>
 
       <a href="https://wa.me/918805479801?text=Hi%20Anaahata%20Echoes,%20I%20want%20to%20know%20more%20about%20Flowfest%202026%20at%20Kotagiri" target="_blank" rel="noopener noreferrer" class="btn-chat-hosts" onclick="handleChatHostsClick()">
@@ -3342,8 +3328,8 @@
     <button type="button" class="lightbox-nav-btn lightbox-nav-next" id="lightboxNextBtn" onclick="navigateLightbox(1, event)" aria-label="Next Media">›</button>
 
     <div class="lightbox-floating-cta-wrap">
-      <a href="https://pages.razorpay.com/FLOWFEST2026" target="_blank" rel="noopener noreferrer" class="lightbox-cta-btn" onclick="handleApplyClick(this, 'Lightbox')">
-        <span>Reserve Invite →<br><small style="font-size: 0.82em; font-weight: 600; opacity: 0.92;">₹200 Seat-Allocation Token</small></span>
+      <a href="https://sortmyscene.com/event/flowfest-2-0-dec-24-2026" target="_blank" rel="noopener noreferrer" class="lightbox-cta-btn" onclick="handleApplyClick(this, 'Lightbox')">
+        <span>Book on &quot;Sortmyscene&quot;</span>
       </a>
     </div>
   </div>
@@ -3488,7 +3474,7 @@
       if (ctaBtn) {
         ctaBtn.dataset.stay = stayLabel;
         ctaBtn.dataset.nights = chosenLabels.join(',');
-        ctaBtn.href = buildTrackedRazorpayUrl('https://pages.razorpay.com/FLOWFEST2026', {
+        ctaBtn.href = buildTrackedRazorpayUrl('https://sortmyscene.com/event/flowfest-2-0-dec-24-2026', {
           stay: stayLabel,
           nights: chosenLabels.join(',')
         });
@@ -3540,29 +3526,16 @@
     }
 
     function syncRazorpayTrackingLinks() {
-      const rzpLinks = document.querySelectorAll('a[href*="pages.razorpay.com/FLOWFEST2026"]');
-      rzpLinks.forEach(link => {
-        const extra = {};
-        if (link.dataset.stay) extra.stay = link.dataset.stay;
-        if (link.dataset.nights) extra.nights = link.dataset.nights;
-        link.href = buildTrackedRazorpayUrl(link.href, extra);
-      });
+      // Disabled: bookings are now handled directly on SortMyScene
     }
 
     function handleApplyClick(anchorEl, stayTier) {
-      if (anchorEl && anchorEl.href) {
-        const extra = {};
-        if (stayTier || anchorEl.dataset.stay) extra.stay = stayTier || anchorEl.dataset.stay;
-        if (anchorEl.dataset.nights) extra.nights = anchorEl.dataset.nights;
-        anchorEl.href = buildTrackedRazorpayUrl(anchorEl.href, extra);
-      }
       if (typeof fbq === 'function') {
         try {
           fbq('track', 'InitiateCheckout', {
-            content_name: 'Flowfest 2.0 Seat Token',
+            content_name: 'Flowfest 2.0 SortMyScene Booking',
             content_category: stayTier || 'General',
-            currency: 'INR',
-            value: 200
+            currency: 'INR'
           });
         } catch (_) {}
       }
@@ -4209,9 +4182,7 @@
       refund: {
         title: "Cancellation & Refund Policy",
         content: `
-          <h4>1. Seat-Allocation Token (₹200) &amp; 50% Confirmation Advance</h4>
-          <p>The ₹200 seat-allocation token registers your interest and locks availability for your preferred dates and stay type, and is 100% credited toward your final pass total. Once our team connects with you, your spot is confirmed upon payment of a <strong>50% confirmation advance (non-refundable)</strong>. Applicable 5% GST is excluded from listed pass rates.</p>
-          <h4>2. Strict Non-Refundable Policy</h4>
+          <h4>1. Strict Non-Refundable Policy</h4>
           <p>Because Flowfest 2.0 is strictly capped at 35 participants to preserve depth and intimacy, all confirmed reservations and confirmation advances are strictly non-refundable. In case of cancellations, no-shows, or shortened stays, payments made toward the reservation cannot be refunded or adjusted.</p>
         `
       },
