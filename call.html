@@ -1,11 +1,34 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Dialing...</title></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Lead</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 32px; text-align: center; }
+    a.btn {
+      display: inline-block; padding: 16px 28px; font-size: 20px;
+      background: #0b57d0; color: #fff; text-decoration: none; border-radius: 10px;
+    }
+  </style>
+</head>
 <body>
+  <p id="msg">Opening dialer...</p>
+  <a id="callBtn" class="btn" href="#">Tap to Call</a>
   <script>
-    const num = new URLSearchParams(window.location.search).get('n');
-    if (num) window.location.href = 'tel:' + num;
+    const raw = new URLSearchParams(location.search).get("n") || "";
+    const digits = raw.replace(/\D/g, "");
+    const ten = digits.length >= 10 ? digits.slice(-10) : digits;
+    const tel = ten ? "tel:+91" + ten : "";
+    const btn = document.getElementById("callBtn");
+    if (tel) {
+      btn.href = tel;
+      btn.textContent = "Call +91 " + ten;
+      location.replace(tel);
+    } else {
+      document.getElementById("msg").textContent = "Invalid number";
+      btn.style.display = "none";
+    }
   </script>
-  <p>Dialing via Phone Link...</p>
 </body>
 </html>
