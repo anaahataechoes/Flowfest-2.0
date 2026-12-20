@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Dialing...</title></head>
+<body>
+  <script>
+    const num = new URLSearchParams(window.location.search).get('n');
+    if (num) window.location.href = 'tel:' + num;
+  </script>
+  <p>Dialing via Phone Link...</p>
+</body>
+</html>
